@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Світ Квітів - Енциклопедія квітів</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ec4899;
+            --secondary: #9333ea;
+            --accent: #f472b6;
+            --bg-gradient: linear-gradient(135deg, #fce7f3 0%, #ddd6fe 50%, #dbeafe 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-icons span {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-icons span:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .hero-icons span:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #db2777, #9333ea, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #4b5563;
+            margin-bottom: 2rem;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 3px solid var(--primary);
+            border-radius: 50px;
+            outline: none;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+            transform: scale(1.02);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .flowers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .flower-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .flower-header {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flower-emoji {
+            font-size: 6rem;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .flower-card:hover .flower-emoji {
+            transform: scale(1.2);
+        }
+
+        .flower-body {
+            padding: 1.5rem;
+            background: linear-gradient(to bottom, white, #f9fafb);
+        }
+
+        .flower-body h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flower-body p {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .flower-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .about-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .about-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+
+        .author-card {
+            background: linear-gradient(135deg, #fce7f3, #ddd6fe);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .author-card h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .author-card p {
+            font-size: 1.3rem;
+            color: #6b7280;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-emoji {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        .footer-author {
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6b7280;
+            font-size: 1.3rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 0;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-radius: 24px 24px 0 0;
+            text-align: center;
+            background: linear-gradient(135deg, #fce7f3, #ddd6fe);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-close {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .modal-emoji {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .toast.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-icons {
+                font-size: 2rem;
+            }
+
+            .flowers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section {
+                padding: 1.5rem;
+            }
+
+            .about-section h2 {
+                font-size: 2rem;
+            }
+
+            .toast {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span>🌸</span> Світ Квітів
+            </div>
+            <div class="mobile-menu" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" onclick="showPage('home')">Головна</a></li>
+                <li><a href="#" onclick="showPage('catalog')">Каталог</a></li>
+                <li><a href="#" onclick="showPage('gallery')">Галерея</a></li>
+                <li><a href="#" onclick="showPage('about')">Про нас</a></li>
+                <li><a href="#" onclick="showPage('contact')">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="home" class="page-content active">
+            <div class="hero">
+                <div class="hero-icons">
+                    <span>🌸</span>
+                    <span>✨</span>
+                    <span>🌺</span>
+                </div>
+                <h1>Світ Квітів</h1>
+                <p>✨ Відкрийте для себе красу та таємниці квітів ✨</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">12+</div>
+                    <div class="stat-label">Видів квітів</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Відвідувачів</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5⭐</div>
+                    <div class="stat-label">Рейтинг</div>
+                </div>
+            </div>
+
+            <div class="about-section">
+                <h2>Ласкаво просимо!</h2>
+                <p>Cайт присвячений найкрасивішим квітам світу. Тут ви знайдете детальну інформацію про догляд, символізм та особливості різних видів квітів.</p>
+                <p>Досліджуйте каталог, насолоджуйтесь галереєю та дізнавайтеся цікаві факти про ваші улюблені квіти!</p>
+            </div>
+        </div>
+
+        <div id="catalog" class="page-content">
+            <div class="hero">
+                <h1>Каталог Квітів</h1>
+                <p>Знайдіть свою улюблену квітку</p>
+            </div>
+
+            <div class="search-container">
+                <input type="text" class="search-box" id="searchInput" placeholder="Пошук квітів..." onkeyup="searchFlowers()">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterFlowers('all')">Всі</button>
+                <button class="filter-btn" onclick="filterFlowers('весна')">Весна</button>
+                <button class="filter-btn" onclick="filterFlowers('літо')">Літо</button>
+                <button class="filter-btn" onclick="filterFlowers('осінь')">Осінь</button>
+            </div>
+
+            <div class="flowers-grid" id="flowersGrid"></div>
+            <div class="no-results" id="noResults" style="display: none;">
+                Нічого не знайдено 😔
+            </div>
+        </div>
+
+        <div id="gallery" class="page-content">
+            <div class="hero">
+                <h1>Галерея Квітів</h1>
+                <p>Колекція найкрасивіших квітів</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="showGalleryModal('🌹', 'Троянда', 'Символ любові та пристрасті')">
+                    <div class="gallery-emoji">🌹</div>
+                    <p><strong>Троянда</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('💜', 'Лаванда', 'Спокій та релаксація')">
+                    <div class="gallery-emoji">💜</div>
+                    <p><strong>Лаванда</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🌻', 'Соняшник', 'Радість та енергія')">
+                    <div class="gallery-emoji">🌻</div>
+                    <p><strong>Соняшник</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🌸', 'Сакура', 'Японська краса')">
+                    <div class="gallery-emoji">🌸</div>
+                    <p><strong>Сакура</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🌺', 'Орхідея', 'Екзотична розкіш')">
+                    <div class="gallery-emoji">🌺</div>
+                    <p><strong>Орхідея</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🌷', 'Тюльпан', 'Весняна свіжість')">
+                    <div class="gallery-emoji">🌷</div>
+                    <p><strong>Тюльпан</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🌼', 'Ромашка', 'Простота і чистота')">
+                    <div class="gallery-emoji">🌼</div>
+                    <p><strong>Ромашка</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('💐', 'Лотос', 'Духовне просвітлення')">
+                    <div class="gallery-emoji">💐</div>
+                    <p><strong>Лотос</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🏵️', 'Жоржина', 'Елегантність і гідність')">
+                    <div class="gallery-emoji">🏵️</div>
+                    <p><strong>Жоржина</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🌾', 'Пшениця', 'Достаток і родючість')">
+                    <div class="gallery-emoji">🌾</div>
+                    <p><strong>Пшениця</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🌵', 'Кактус', 'Витривалість')">
+                    <div class="gallery-emoji">🌵</div>
+                    <p><strong>Кактус</strong></p>
+                </div>
+                <div class="gallery-item" onclick="showGalleryModal('🍀', 'Конюшина', 'Удача і щастя')">
+                    <div class="gallery-emoji">🍀</div>
+                    <p><strong>Конюшина</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="about" class="page-content">
+            <div class="hero">
+                <h1>Про Нас</h1>
+                <p>Дізнайтеся більше про наш проект</p>
+            </div>
+
+            <div class="about-section">
+                <h2> Місія</h2>
+                <p>Cтворили цей сайт, щоб поділитися знаннями про квіти та їх символізм. Кожна квітка має свою унікальну історію та значення.</p>
+                <p>Мета - допомогти людям краще розуміти світ рослин та насолоджуватися їх красою. Ми віримо, що квіти можуть зробити наше життя яскравішим і щасливішим.</p>
+            </div>
+
+            <div class="about-section">
+                <h2>Чому Квіти?</h2>
+                <p>🌸 Квіти - це не просто прикраса природи. Вони мають глибоке культурне значення, використовуються в медицині, косметології та кулінарії.</p>
+                <p>🌺 Кожна квітка унікальна і має свої особливості догляду, періоди цвітіння та символічне значення в різних культурах.</p>
+                <p>🌻 Вивчення квітів допомагає нам більше цінувати природу та розуміти важливість збереження біорізноманіття.</p>
+            </div>
+
+            <div class="author-card">
+                <h3>👩‍💻 Автор </h3>
+                <p><strong>Оболонська Яна</strong></p>
+                <p>Група: 1БС-22б</p>
+                <p style="margin-top: 1rem;">📧 Email: yana.obolonskaya@gmail.com</p>
+                <p>🎓 Студентка</p>
+            </div>
+
+            <div class="about-section">
+                <h2>Наші Досягнення</h2>
+                <p>✅ Більше 12 видів квітів у каталозі</p>
+                <p>✅ Детальна інформація про догляд</p>
+                <p>✅ Інтерактивна галерея</p>
+                <p>✅ Зручний пошук та фільтрація</p>
+            </div>
+        </div>
+
+        <div id="contact" class="page-content">
+            <div class="hero">
+                <h1>Контакти</h1>
+                <p>Зв'яжіться з нами</p>
+            </div>
+
+            <div class="contact-form">
+                <h2 style="text-align: center; color: var(--primary); margin-bottom: 2rem;">Напишіть нам</h2>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label>Ім'я</label>
+                        <input type="text" required placeholder="Ваше ім'я">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Повідомлення</label>
+                        <textarea rows="5" required placeholder="Ваше повідомлення..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Відправити 📧</button>
+                </form>
+            </div>
+
+            <div class="about-section" style="margin-top: 3rem;">
+                <h2>Наші контакти</h2>
+                <p>📧 Email: info@flower.com</p>
+                <p>📱 Телефон: +380 123 456 789</p>
+                <p>📍 Адреса: Вінниця, Україна</p>
+                <p>🕐 Графік роботи: Пн-Пт 9:00-18:00</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 Світ Квітів - Енциклопедія квітів</p>
+        <p class="footer-author">Створено Оболонською Яною | Група 1БС-22б</p>
+    </footer>
+
+    <!-- Модальне вікно -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-emoji" id="modalEmoji">🌸</div>
+                <h2 class="modal-title" id="modalTitle">Назва квітки</h2>
+            </div>
+            <div class="modal-body">
+                <p id="modalDescription">Опис квітки</p>
+                <button class="modal-close" onclick="closeModal()">Закрити</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast повідомлення -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // База даних квітів
+        const flowers = [
+            {
+                emoji: '🌹',
+                name: 'Троянда',
+                description: 'Королева квітів, символ любові та пристрасті',
+                season: 'літо',
+                color: '#ff69b4',
+                care: 'Помірний полив, сонячне місце',
+                meaning: 'Любов, краса, пристрасть'
+            },
+            {
+                emoji: '🌷',
+                name: 'Тюльпан',
+                description: 'Весняна краса родом з Нідерландів',
+                season: 'весна',
+                color: '#ff1493',
+                care: 'Помірний полив, прохолодне місце',
+                meaning: 'Досконала любов, слава'
+            },
+            {
+                emoji: '🌻',
+                name: 'Соняшник',
+                description: 'Сонячна квітка що дарує радість',
+                season: 'літо',
+                color: '#ffd700',
+                care: 'Рясний полив, багато сонця',
+                meaning: 'Радість, оптимізм, відданість'
+            },
+            {
+                emoji: '🌺',
+                name: 'Орхідея',
+                description: 'Екзотична розкіш тропіків',
+                season: 'весна',
+                color: '#da70d6',
+                care: 'Помірний полив, висока вологість',
+                meaning: 'Розкіш, краса, витонченість'
+            },
+            {
+                emoji: '🌸',
+                name: 'Сакура',
+                description: 'Японська вишня, символ швидкоплинності життя',
+                season: 'весна',
+                color: '#ffb7c5',
+                care: 'Помірний полив, сонячне місце',
+                meaning: 'Краса, оновлення, швидкоплинність'
+            },
+            {
+                emoji: '🌼',
+                name: 'Ромашка',
+                description: 'Символ простоти та чистоти',
+                season: 'літо',
+                color: '#ffffff',
+                care: 'Помірний полив, сонце або напівтінь',
+                meaning: 'Невинність, чистота, вірність'
+            },
+            {
+                emoji: '💜',
+                name: 'Лаванда',
+                description: 'Ароматна квітка спокою та релаксації',
+                season: 'літо',
+                color: '#9370db',
+                care: 'Мало води, багато сонця',
+                meaning: 'Спокій, чистота, відданість'
+            },
+            {
+                emoji: '💐',
+                name: 'Лотос',
+                description: 'Священна квітка духовного просвітлення',
+                season: 'літо',
+                color: '#ffc0cb',
+                care: 'Водна рослина, багато сонця',
+                meaning: 'Просвітлення, відродження, чистота'
+            },
+            {
+                emoji: '🏵️',
+                name: 'Жоржина',
+                description: 'Пишна осіння красуня',
+                season: 'осінь',
+                color: '#ff6347',
+                care: 'Рясний полив, сонячне місце',
+                meaning: 'Елегантність, гідність, зміни'
+            },
+            {
+                emoji: '🌾',
+                name: 'Пшениця',
+                description: 'Символ достатку та родючості',
+                season: 'осінь',
+                color: '#daa520',
+                care: 'Помірний полив, сонце',
+                meaning: 'Достаток, родючість, процвітання'
+            },
+            {
+                emoji: '🌵',
+                name: 'Кактус',
+                description: 'Витривала рослина пустелі',
+                season: 'весна',
+                color: '#228b22',
+                care: 'Мінімальний полив, багато сонця',
+                meaning: 'Витривалість, стійкість, захист'
+            },
+            {
+                emoji: '🍀',
+                name: 'Конюшина',
+                description: 'Символ удачі та щастя',
+                season: 'весна',
+                color: '#00ff00',
+                care: 'Помірний полив, сонце або тінь',
+                meaning: 'Удача, щастя, надія'
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Ініціалізація каталогу
+        function initCatalog() {
+            displayFlowers(flowers);
+        }
+
+        // Відображення квітів
+        function displayFlowers(flowersToShow) {
+            const grid = document.getElementById('flowersGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (flowersToShow.length === 0) {
+                grid.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            noResults.style.display = 'none';
+            grid.innerHTML = flowersToShow.map(flower => `
+                <div class="flower-card" onclick="showFlowerModal('${flower.emoji}', '${flower.name}', '${flower.description}', '${flower.care}', '${flower.meaning}')">
+                    <div class="flower-header" style="background: linear-gradient(135deg, ${flower.color}33, ${flower.color}11);">
+                        <div class="flower-emoji">${flower.emoji}</div>
+                    </div>
+                    <div class="flower-body">
+                        <h3>${flower.name}</h3>
+                        <p>${flower.description}</p>
+                        <div class="flower-meta">
+                            <span>🌱 ${flower.season}</span>
+                            <span>💧 ${flower.care.split(',')[0]}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Пошук квітів
+        function searchFlowers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = flowers;
+            
+            if (currentFilter !== 'all') {
+                filtered = flowers.filter(f => f.season === currentFilter);
+            }
+            
+            filtered = filtered.filter(f => 
+                f.name.toLowerCase().includes(searchTerm) || 
+                f.description.toLowerCase().includes(searchTerm)
+            );
+            
+            displayFlowers(filtered);
+        }
+
+        // Фільтрація квітів
+        function filterFlowers(season) {
+            currentFilter = season;
+            
+            // Оновлення активної кнопки
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = season === 'all' ? flowers : flowers.filter(f => f.season === season);
+            
+            if (searchTerm) {
+                filtered = filtered.filter(f => 
+                    f.name.toLowerCase().includes(searchTerm) || 
+                    f.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            displayFlowers(filtered);
+        }
+
+        // Показати модальне вікно для квітки з каталогу
+        function showFlowerModal(emoji, name, description, care, meaning) {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalEmoji').textContent = emoji;
+            document.getElementById('modalTitle').textContent = name;
+            document.getElementById('modalDescription').innerHTML = `
+                <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">${description}</p>
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Догляд:</h3>
+                <p style="margin-bottom: 1rem;">${care}</p>
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Символізм:</h3>
+                <p>${meaning}</p>
+            `;
+            modal.classList.add('active');
+        }
+
+        // Показати модальне вікно для галереї
+        function showGalleryModal(emoji, name, description) {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalEmoji').textContent = emoji;
+            document.getElementById('modalTitle').textContent = name;
+            document.getElementById('modalDescription').innerHTML = `
+                <p style="font-size: 1.3rem; text-align: center;">${description}</p>
+            `;
+            modal.classList.add('active');
+        }
+
+        // Закрити модальне вікно
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Закрити модальне вікно при кліку поза ним
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // Показати toast повідомлення
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Переключення сторінок
+        function showPage(pageName) {
+            // Приховати всі сторінки
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Показати вибрану сторінку
+            document.getElementById(pageName).classList.add('active');
+            
+            // Оновити активне посилання
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Ініціалізувати каталог при переході на нього
+            if (pageName === 'catalog') {
+                initCatalog();
+            }
+            
+            // Закрити мобільне меню
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Прокрутити вгору
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Переключення мобільного меню
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Обробка форми контактів
+        function handleSubmit(event) {
+            event.preventDefault();
+            showToast('✅ Повідомлення успішно відправлено!');
+            event.target.reset();
+        }
+
+        // Ініціалізація при завантаженні
+        window.onload = function() {
+            initCatalog();
+        }
+    </script>
